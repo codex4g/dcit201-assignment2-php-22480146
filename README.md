@@ -95,3 +95,27 @@ name is protected in Product. Protected properties are accessible inside the cla
 getSku() is declared final in Product. PHP does not allow a child class to override a final method. Attempting to declare the same method in FoodItem causes a fatal error similar to:
 
 Cannot override final method Product::getSku()
+
+# Question 3 – Polymorphism
+
+`PaymentMethod` defines the methods that every payment class must provide. `MobileMoney`, `CardPayment`, `CashPayment` and `BankTransfer` implement that interface.
+
+## Output
+
+QUESTION 3: POLYMORPHISM
+
+Amount: GHS 200.00 | Method: MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+
+Amount: GHS 200.00 | Method: Card ending in 5678 | Fee: GHS 5.00 | Total: GHS 205.00
+
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+Invalid mobile money number rejected: Phone number must be 10 digits and start with 0.
+
+**The checkout() function accepts a PaymentMethod parameter**. It calls getName() and getFee() without checking the concrete class. Each object supplies its own implementation, so the same checkout function produces different results. This is polymorphism.
+
+**To add a gift voucher**, create a GiftVoucher class that implements PaymentMethod and supplies getName() and getFee(). The existing checkout() function does not need to change.
