@@ -119,3 +119,59 @@ Invalid mobile money number rejected: Phone number must be 10 digits and start w
 **The checkout() function accepts a PaymentMethod parameter**. It calls getName() and getFee() without checking the concrete class. Each object supplies its own implementation, so the same checkout function produces different results. This is polymorphism.
 
 **To add a gift voucher**, create a GiftVoucher class that implements PaymentMethod and supplies getName() and getFee(). The existing checkout() function does not need to change.
+
+# Question 4 – Abstraction
+
+Exportable is an interface that specifies the export operations. ReportExporter is an abstract class that shares the common export process and uses the Timestampable trait. CsvExporter and MarkdownExporter provide their own formatting.
+
+## Output
+
+QUESTION 4: ABSTRACTION
+
+CSV REPORT
+
+Student,"Student ID",Score
+
+"Ama Mensah",12345678,82
+
+"Kojo Asare",23456789,76
+
+"Esi Boateng",34567890,91
+
+Records: 3
+
+Generated on 2026-12-28
+
+MARKDOWN REPORT
+
+## DCIT 201 Lab Scores
+
+| Student | Student ID | Score |
+| --- | --- | --- |
+| Ama Mensah | 12345678 | 82 |
+| Kojo Asare | 23456789 | 76 |
+| Esi Boateng | 34567890 | 91 |
+
+Records: 3
+
+Generated on 2026-12-28
+
+Saved CSV: q4-abstraction/output/lab-scores.csv
+
+Saved Markdown: q4-abstraction/output/lab-scores.md
+
+Cannot instantiate abstract ReportExporter: Cannot instantiate abstract class ReportExporter
+
+### Why export() is final while formatHeader() and formatRow() are abstract
+
+export() is final because the overall export sequence should remain the same: create the header, process each row and add the footer. The formatting methods are abstract because CSV and Markdown need different formatting rules. Each concrete exporter must implement those methods.
+
+### Interface vs abstract class vs trait
+
+- **Interface:** Defines the methods a class promises to provide.
+- **Abstract class:** Provides shared properties and common method implementations while requiring subclasses to implement abstract methods.
+- **Trait:** Reuses methods in multiple classes without requiring inheritance. Timestampable provides the stamp() method.
+
+## AI Tool Declaration
+
+I used ChatGPT to help me to no know and understand some new php concepts and develop my understanding of the assignment and identify errors while working on the program.
